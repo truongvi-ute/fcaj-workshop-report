@@ -1,31 +1,29 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-12-16
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+## How does CloudFront reduce origin load during a game release like GTA VI?
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+**Posted by** Pham Hoai Nam · [Read the original post on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2348790899219202/)
 
-Key points to know:
+When GTA VI became available for preloading, many players requested the same parts of the game at once. Sending a separate copy from the origin server to every player would quickly increase the load on that server. Pham Hoai Nam uses this example to explain how a content delivery network (CDN) distributes the work.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### How many of one million requests reach the origin?
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+Suppose one million requests are eligible for caching. Each cache layer forwards only the requests it cannot serve. The example uses three hypothetical cache hit rates.
 
-...Image...
+| Cache layer | Incoming requests | Cache hit rate | Requests forwarded |
+| --- | ---: | ---: | ---: |
+| Edge Cache | 1,000,000 | 95% | 50,000 |
+| Regional Edge Cache | 50,000 | 80% | 10,000 |
+| Origin Shield | 10,000 | 90% | 1,000 |
 
-...Link...
+Only **1,000 requests** reach the origin in this example. Without Origin Shield, the same assumptions yield 10,000 origin requests. The actual count also depends on how CloudFront handles requests that arrive at the same time.
 
-...Guide...
+### What happens when the cache is empty?
+
+Imagine several players requesting a new file before the first copy reaches the cache. If the requests are eligible and share a cache key, CloudFront can use the result of the first fetch to serve the others. This is called *request collapsing*.

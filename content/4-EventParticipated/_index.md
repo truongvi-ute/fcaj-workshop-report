@@ -1,44 +1,30 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-12-05
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+During my internship with AWS First Cloud AI Journey, I attended three AWS community events in Ho Chi Minh City. I learned about building serverless applications, securing systems on AWS, and using AI in software development. At the final event, I developed the backend for an online shop during a 90-minute challenge.
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
+### [Event 1](4.1-event1/)
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+- **Event name** – FCAJ Community Day
+- **Date and time** – 31 October 2026, 09:00 – 12:00 ICT
+- **Venue** – 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City
+- **Role** – Attendee
 
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+### [Event 2](4.2-event2/)
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+- **Event name** – AWS Student Community Day Vietnam 2026
+- **Date and time** – 21 November 2026, 08:30 – 11:30 ICT
+- **Venue** – 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City
+- **Role** – Attendee
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+### [Event 3](4.3-event3/)
 
-&emsp;**Role:** Attendee  
-
----
-
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
-
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
+- **Event name** – AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City
+- **Date and time** – 5 December 2026, 09:00 – 12:00 ICT
+- **Venue** – 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City
+- **Role** – Attendee and mini-hackathon participant

@@ -1,31 +1,49 @@
 ---
 title: "Blog 3"
-date: 2024-01-01
-weight: 1
+date: 2026-12-16
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+## Optimizing a serverless backend for 3 million requests per month
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+**Posted by** Nguyen Doan Truong Vi · [Read the original post on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)
 
-Key points to know:
+I used AWS Pricing Calculator to estimate costs for an online store in Singapore (ap-southeast-1). The store handles about **3 million requests per month**, with peaks at lunchtime and in the evening. Both scenarios assume 250 ms per Lambda invocation and exclude Free Tier discounts.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Comparing the two configurations
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+| Cost item | Before (USD/month) | After (USD/month) |
+| --- | ---: | ---: |
+| Amazon CloudWatch Logs | 17.61 | 2.11 |
+| API key storage and retrieval | 15.40 | 0.00 |
+| AWS Lambda | 13.10 | 3.10 |
+| Amazon API Gateway | 12.75 | 3.75 |
+| Amazon DynamoDB | 3.40 | 3.77 |
+| **Estimated total** | **62.26** | **12.73** |
 
-...Image...
+The estimated monthly cost fell by **USD 49.53**, or **79.6%**. Reducing log volume and repeated API key lookups accounts for USD 30.90 of the monthly savings.
 
-...Link...
+### Four changes that reduced the estimate
 
-...Guide...
+1. **CloudWatch Logs.** Keep errors and important events instead of recording every request in full. The estimated monthly log volume falls from 25 GB to 3 GB.
+2. **API key retrieval.** The original configuration called Secrets Manager on all 3 million requests. For an infrequently changed key, I chose a SecureString parameter in the Standard tier of Parameter Store and reused the retrieved value within each Lambda execution environment.
+3. **Lambda.** Switch from 1,024 MB on x86_64 to 256 MB on arm64. The calculation assumes a constant duration of 250 ms, so execution time and library compatibility need testing before deployment.
+4. **API Gateway.** After reviewing the application’s requirements, I selected an HTTP API to forward requests to Lambda and validate JWTs.
+
+### Why did DynamoDB cost more?
+
+For 5 GB of data, the On-Demand estimate assumes 3 million reads and 3 million writes per month. This adds **USD 0.37 per month** compared with the Provisioned configuration in the example. The two options handle peaks differently, so I also need to consider whether the selected capacity can serve the busiest hours.
+
+### AWS Pricing Calculator estimates
+
+**Before optimization · USD 62.26 per month**
+
+![Initial estimate for five services in Singapore](/images/3-BlogsPosted/serverless-before.png)
+
+**After optimization · USD 12.73 per month**
+
+![Revised estimate with four services incurring charges in Singapore](/images/3-BlogsPosted/serverless-after.png)
+
+Both screenshots show estimates based on the assumptions above. Actual charges depend on traffic, execution time, and log volume.

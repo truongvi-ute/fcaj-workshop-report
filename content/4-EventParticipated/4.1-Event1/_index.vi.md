@@ -1,125 +1,106 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-10-31
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## Bài thu hoạch “FCAJ Community Day”
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+### Mục đích của sự kiện
 
-### Mục Đích Của Sự Kiện
+- Giới thiệu lộ trình học AWS cho sinh viên mới tiếp cận điện toán đám mây.
+- Chia sẻ kinh nghiệm ứng dụng AI trong phát triển phần mềm.
+- Cập nhật kiến thức về kiến trúc Serverless và xử lý bất đồng bộ.
+- Chia sẻ kinh nghiệm thực tập và xây dựng dự án trên AWS.
+- Khuyến khích sinh viên đóng góp cho các dự án mã nguồn mở.
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### Danh sách diễn giả
 
-### Danh Sách Diễn Giả
+| Diễn giả | Đơn vị |
+| --- | --- |
+| Minh Tuấn | FCAJ |
+| Henry (Duc) Bui | CloudThinker |
+| Dương Phúc Khang | FCAJ |
+| Thịnh Nguyễn | STYL Solutions |
+| Lương Cẩm Đào | FCAJ |
+| Hung Tran | NAB |
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+### Nội dung nổi bật
 
-### Nội Dung Nổi Bật
+#### Lộ trình học AWS dành cho người mới bắt đầu
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+Minh Tuấn giới thiệu cách kết hợp ba nền tảng trong quá trình học AWS.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+- **AWS Cloud Journey** cung cấp các bài thực hành theo từng chủ đề và dịch vụ AWS.
+- **AWS Skill Builder** có các khóa học, bài kiểm tra kiến thức và tài liệu ôn thi chứng chỉ.
+- **AWS Builder Center** là nơi người học chia sẻ kinh nghiệm, đặt câu hỏi và kết nối với cộng đồng.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+Qua phần chia sẻ này, em hình dung được cách tự học một dịch vụ mới. Em có thể bắt đầu bằng một học phần trên Skill Builder, thực hành theo hướng dẫn trên Cloud Journey rồi ghi lại những vấn đề gặp phải để trao đổi trên Builder Center.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+#### Lessons Learned from Building Software Factories
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+Anh Henry Bui chia sẻ kinh nghiệm của CloudThinker khi đưa AI vào quy trình phát triển phần mềm. Khi nhiều AI Agent có thể thực hiện công việc song song, lập trình viên cần xác định rõ yêu cầu và có cách đánh giá kết quả của từng tác vụ.
 
-#### Domain-Driven Design (DDD)
+- Cung cấp cho AI thông tin về dự án, yêu cầu nghiệp vụ và phạm vi thay đổi.
+- Tự động hóa các tác vụ lặp lại trong quá trình lập trình và kiểm thử.
+- Rà soát mã nguồn và đối chiếu kết quả với hành vi mong đợi của ứng dụng.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+#### Hành trình ba tháng thực tập tại FCAJ
 
-#### Event-Driven Architecture
+Dương Phúc Khang kể lại quá trình xây dựng một trò chơi thẻ bài trực tuyến nhiều người chơi trên AWS. Qua ví dụ về một trận đấu, em thấy cách các dịch vụ phối hợp trong từng giai đoạn.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+- Amazon Cognito xác thực người chơi.
+- Amazon API Gateway và AWS Lambda tiếp nhận và xử lý yêu cầu.
+- Amazon DynamoDB lưu trữ dữ liệu trò chơi.
+- Amazon EventBridge Scheduler kích hoạt các tác vụ theo lịch.
+- Amazon SQS chuyển các tác vụ sau trận đấu sang bước xử lý bất đồng bộ.
 
-#### Compute Evolution
+Phần chia sẻ cũng đề cập đến những khó khăn khi lựa chọn dịch vụ và kiểm soát chi phí vận hành trong quá trình phát triển trò chơi.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+#### AWS Lambda Web Functions
 
-#### Amazon Q Developer
+Anh Thịnh Nguyễn giới thiệu cách xử lý yêu cầu HTTP bằng Lambda Web Functions và so sánh với cách triển khai ứng dụng web bằng container. Những điểm em quan tâm là khả năng xử lý nhiều yêu cầu đồng thời, thời gian phản hồi và chi phí thực thi khi lưu lượng thay đổi.
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+#### Amazon SQS và xử lý bất đồng bộ
 
-### Những Gì Học Được
+Lương Cẩm Đào minh họa cách xử lý một yêu cầu tạo nội dung bằng AI. Khi gọi trực tiếp dịch vụ AI, người dùng phải chờ đến khi nội dung được tạo xong. Với Amazon SQS, API có thể đưa yêu cầu vào hàng đợi và trả về trạng thái đang chờ. Một dịch vụ khác nhận yêu cầu từ hàng đợi và gọi Amazon Bedrock để tạo nội dung.
 
-#### Tư Duy Thiết Kế
+Qua phần trình diễn, em hiểu thêm về cách gửi, nhận và xóa tin nhắn, vai trò của Visibility Timeout và Long Polling, cách xử lý tin nhắn gặp lỗi và cách kết hợp Amazon SQS với Amazon SNS.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+#### Duy trì thói quen đóng góp cho dự án mã nguồn mở
 
-#### Kiến Trúc Kỹ Thuật
+Anh Hung Tran chia sẻ cách tìm dự án phù hợp, đọc tài liệu, bắt đầu từ những thay đổi nhỏ và tiếp nhận phản hồi khi gửi pull request. Em đặc biệt chú ý đến gợi ý dành một khoảng thời gian ngắn mỗi ngày để duy trì việc đóng góp lâu dài.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+### Những kiến thức học được
 
-#### Chiến Lược Hiện Đại Hóa
+#### Kiến trúc hệ thống
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+- Phân biệt các tác vụ cần phản hồi ngay với những tác vụ có thể xử lý sau.
+- Hiểu cách hàng đợi giúp dịch vụ tiếp nhận yêu cầu hoạt động độc lập với dịch vụ xử lý.
+- Cân nhắc thời gian phản hồi, lưu lượng và chi phí khi lựa chọn dịch vụ AWS.
 
-### Ứng Dụng Vào Công Việc
+#### Phát triển phần mềm với AI
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- Mô tả yêu cầu và tiêu chí hoàn thành trước khi giao tác vụ cho AI.
+- Kiểm tra mã nguồn và kết quả thực thi trước khi tích hợp vào ứng dụng.
 
-### Trải nghiệm trong event
+#### Phương pháp học tập
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+- Kết hợp tài liệu chính thức với các bài thực hành và dự án cá nhân.
+- Ghi lại khó khăn, cách giải quyết và những điều còn chưa rõ để trao đổi với cộng đồng.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+### Ứng dụng vào công việc
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+Khi thiết kế luồng tiếp nhận tin nhắn cho OmniInbox, em có thể tách bước nhận Webhook khỏi bước xử lý nội dung. Sau khi đưa tin nhắn vào Amazon SQS thành công, API có thể phản hồi cho bên gửi. Hàm Lambda ở bước tiếp theo sẽ chuẩn hóa và lưu tin nhắn.
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+Cách phân chia này cũng giúp em xác định rõ những trường hợp cần kiểm tra, chẳng hạn khi bước lưu dữ liệu gặp lỗi hoặc cùng một tin nhắn được chuyển đến nhiều lần.
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+### Trải nghiệm khi tham gia sự kiện
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+Điều em ấn tượng nhất là phần trình bày của các bạn thực tập sinh tại FCAJ. Qua câu chuyện xây dựng trò chơi thẻ bài, em thấy rõ một quyết định kỹ thuật có thể ảnh hưởng đến cả trải nghiệm người chơi lẫn chi phí vận hành.
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+Phần trình diễn Amazon SQS giúp em hiểu rõ hơn vì sao một ứng dụng có thể xác nhận đã nhận yêu cầu trong khi tác vụ vẫn đang được xử lý. Từ đó, khi xem xét một chức năng của dự án, em chú ý hơn đến việc xác định bước nào phải hoàn thành trước khi người dùng nhận được phản hồi.
+
+<img src="/images/4-EventParticipated/fcaj-community-day.png" alt="Người tham dự đứng trước màn hình trình chiếu tại FCAJ Community Day" width="480" height="640" loading="lazy" style="max-width: 100%; height: auto;">

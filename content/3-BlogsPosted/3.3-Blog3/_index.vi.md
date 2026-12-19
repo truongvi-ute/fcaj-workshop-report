@@ -1,31 +1,49 @@
 ---
 title: "Blog 3"
-date: 2024-01-01
-weight: 1
+date: 2026-12-16
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+## Tối ưu chi phí backend serverless với 3 triệu yêu cầu mỗi tháng
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+**Người đăng** Nguyễn Đoàn Trường Vĩ · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)
 
-Các điểm chính cần nắm:
+Em dùng AWS Pricing Calculator để ước tính chi phí cho một website bán hàng tại Singapore (ap-southeast-1). Website nhận khoảng **3 triệu yêu cầu mỗi tháng**, tập trung vào buổi trưa và buổi tối. Cả hai phương án đều giả định Lambda chạy 250 ms mỗi lượt và áp dụng giá ngoài Free Tier.
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+### So sánh hai cấu hình
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+| Hạng mục | Trước (USD/tháng) | Sau (USD/tháng) |
+| --- | ---: | ---: |
+| Amazon CloudWatch Logs | 17,61 | 2,11 |
+| Lưu trữ và truy xuất khóa API | 15,40 | 0,00 |
+| AWS Lambda | 13,10 | 3,10 |
+| Amazon API Gateway | 12,75 | 3,75 |
+| Amazon DynamoDB | 3,40 | 3,77 |
+| **Tổng dự toán** | **62,26** | **12,73** |
 
-...Hình ảnh...
+Chi phí ước tính giảm **49,53 USD/tháng**, tương đương **79,6%**. Riêng việc giảm lượng log và số lần đọc khóa API giúp giảm 30,90 USD/tháng theo mô hình này.
 
-...Link...
+### Bốn thay đổi giúp giảm chi phí
 
-...Hướng dẫn...
+1. **CloudWatch Logs.** Giữ lại lỗi và các sự kiện cần thiết thay vì ghi toàn bộ nội dung mỗi yêu cầu. Lượng log dự kiến giảm từ 25 GB xuống 3 GB mỗi tháng.
+2. **Khóa API.** Cấu hình ban đầu gọi Secrets Manager ở cả 3 triệu lượt xử lý. Với khóa ít thay đổi, em chọn Parameter Store loại Standard, lưu dưới dạng SecureString và tái sử dụng giá trị đã đọc trong cùng môi trường thực thi Lambda.
+3. **Lambda.** Chuyển từ 1.024 MB trên x86_64 sang 256 MB trên arm64. Cần đo lại thời gian chạy và kiểm tra khả năng tương thích của các thư viện trước khi áp dụng vì phép tính đang giữ nguyên thời gian 250 ms.
+4. **API Gateway.** Chọn HTTP API cho nhu cầu chuyển tiếp yêu cầu tới Lambda và xác thực JWT, sau khi xem xét các tính năng ứng dụng cần dùng.
+
+### Vì sao chi phí DynamoDB tăng?
+
+Với 5 GB dữ liệu, phương án On-Demand được tính cho 3 triệu lượt đọc và 3 triệu lượt ghi mỗi tháng. Chi phí tăng **0,37 USD/tháng** so với cấu hình Provisioned trong ví dụ. Hai cấu hình có khả năng phục vụ tải khác nhau. Khi lưu lượng tập trung vào một vài khung giờ, em cần cân nhắc cả khả năng đáp ứng lúc cao điểm.
+
+### Dự toán từ AWS Pricing Calculator
+
+**Trước khi tối ưu · 62,26 USD/tháng**
+
+![Dự toán trước khi tối ưu cho năm dịch vụ tại Singapore](/images/3-BlogsPosted/serverless-before.png)
+
+**Sau khi tối ưu · 12,73 USD/tháng**
+
+![Dự toán sau khi tối ưu với bốn dịch vụ phát sinh chi phí tại Singapore](/images/3-BlogsPosted/serverless-after.png)
+
+Hai ảnh thể hiện chi phí ước tính theo các giả định trên. Chi phí thực tế còn phụ thuộc vào lượng truy cập, thời gian chạy và lượng log phát sinh.

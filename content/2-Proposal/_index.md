@@ -1,115 +1,121 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-12-08
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
+params:
+  screenshot_revision: "828f847d14b0"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# OmniInbox — Omnichannel Customer Support Inbox
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+## 1. Executive Summary
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+OmniInbox helps online stores consolidate customer messages into a unified interface where support agents can read and reply to conversations. The initial release targets small and medium stores with about 2 support agents, integrating Telegram as a live channel alongside three simulated channels (Shopee, Zalo, and WebChat). The solution uses an AWS Serverless architecture with regional resources deployed in Sydney (ap-southeast-2), combined with Amazon CloudFront and AWS WAF Global to distribute and protect web and API traffic while minimizing server management overhead.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+## 2. Problem Statement
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+### Current Problem
+Online stores engage customers across multiple platforms to maximize reach, causing messages to scatter across separate apps. With limited staff, this leads to missed inquiries, slow response times, and difficulty tracking which agent owns each conversation.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+### Solution
+Build a unified chat portal where new messages appear in real time without page reloads, conversation history is persisted, and agents reply directly from a single interface. Each conversation tracks its status (open, pending, resolved) and assigned agent.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+### Benefits & Return on Investment (ROI)
+- Reduces time spent switching between messaging apps.
+- Supports conversation handoff between agents and prevents duplicate replies to the same customer.
+- For 2 support agents and 6,000 messages per month, the estimated infrastructure cost is **$8.45 per month** before tax. We propose setting a **$10 monthly budget** in AWS Budgets and receiving alerts when costs reach **80% and 100%** of that budget.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+## 3. Solution Architecture
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+Regional AWS resources are placed in Sydney (ap-southeast-2), while Amazon CloudFront and AWS WAF Global operate outside that Region. Web requests, REST API calls, and webhooks pass through CloudFront protected by an AWS WAF Web ACL; CloudFront routes traffic to Amazon S3 or Amazon API Gateway. Incoming messages flow through queues and processors before being stored and pushed to support agents.
+
+### OmniInbox Architecture
+
+{{< workshop-screenshot src="images/2-Proposal/omniinbox-architecture.png" alt="OmniInbox Architecture" >}}
 
 ### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+- **Amazon API Gateway (REST and WebSocket) & AWS Lambda:** ingest, process, and send messages; push new updates to browsers in real time.
+- **Amazon SQS & Amazon DynamoDB:** decouple message processing with queues and store conversations and messages.
+- **Amazon CloudFront & AWS WAF:** a single distribution attached to a Global Web ACL to filter requests, enforce rate limits, and route web, REST API, and webhook traffic.
+- **Amazon S3:** hosts static web assets in a private bucket accessible only by CloudFront via Origin Access Control (OAC).
+- **Amazon Cognito, AWS IAM & AWS Systems Manager Parameter Store:** authenticate agents, enforce least-privilege access, and store secrets.
+- **Amazon CloudWatch, Amazon SNS & AWS CloudTrail:** monitor health, deliver alarms, and audit configuration changes.
 
 ### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+- **Communication Channels:** Telegram (live channel) and three simulated channels (Shopee, Zalo, WebChat), always labeled as "Simulated".
+- **Web & API Entry Point:** WAF inspects requests at CloudFront; static assets are served from S3, while REST API and webhook requests are forwarded to API Gateway with caching disabled. The Web ACL attaches to CloudFront without a separate endpoint.
+- **Message Processors:** normalize payloads, enforce deduplication, persist records, and dispatch replies back to the originating channel.
+- **Agent Portal:** view, assign, and reply to conversations; authenticate directly against Cognito and receive real-time updates over a ticket-authenticated WebSocket connection. Both direct connections bypass the CloudFront Web ACL.
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+## 4. Technical Implementation
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+### Implementation Phases
+1. **Requirements & Architecture Design:** finalize scope, channels, inbound/outbound flows, and the architecture diagram.
+2. **Cost Estimation & Sizing:** prepare a pay-as-you-go baseline estimate for the approved architecture; defer CloudFront flat-rate plan comparisons and cost-tuning experiments until operational baseline metrics exist.
+3. **Frontend & AWS Service Integration:** build the agent portal and configure CloudFront + WAF, API Gateway, SQS/DLQ, DynamoDB, Cognito, and the Telegram bot webhook.
+4. **Testing, Hardening & Demo:** verify inbound/outbound messaging, deduplication, error/DLQ handling, security controls, and alarms; confirm REST API/webhook responses are uncached and direct API origin access is blocked to prevent WAF bypass; finalize documentation and demo.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+### Technical Requirements
+- An AWS account and a Telegram Bot.
+- Foundational knowledge of web applications and AWS Serverless services.
+- Frontend built with React/Vite; backend business logic running on Node.js 22.x on AWS Lambda (arm64 architecture).
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+## 5. Timeline & Milestones
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+- **Weeks 1–8:** learn and practice core AWS services.
+- **Week 9:** finalize project scope, architecture, and cost estimation.
+- **Weeks 10–11:** build and integrate frontend, backend, and AWS infrastructure.
+- **Week 12:** test, finalize documentation, and deliver the demo.
 
-Total: $0.7/month, $8.40/12 months
+## 6. Budget Estimation
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+### Cost Assumptions
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+- **Workload Scale:** 2 support agents, 8 hours/day, 22 days/month; 6,000 messages/month (3,000 inbound and 3,000 outbound replies).
+- **Web & API Traffic:** 10,000 static web requests and 12,000 REST API/webhook requests routed through the same CloudFront distribution and WAF (~22,000 requests/month total); API/webhook paths are uncached.
+- **Data Transfer:** CloudFront transfers 1.12 GB/month to viewers (1 GB of static content and 0.12 GB of API responses) and 0.12 GB/month to the API origin. The estimate excludes 0.18 GB/month of direct traffic from WebSocket, Telegram and other connections outside CloudFront.
+- **WebSocket & Lambda:** WebSocket accounts for 21,120 connection minutes, 20,000 messages and at least 176 sessions per month. The estimate assumes 19,276 monthly Lambda invocations on Arm with 256 MB of memory and an average duration of 188 ms. The 12,000 REST API and webhook requests include WebSocket ticket requests.
+- **Baseline Comparison Basis:** excludes CloudFront Free/flat-rate plans, Savings Bundles, and AWS credits; metered items are estimated at list prices before free-tier allowances. Cognito Lite and free-tier baseline items follow published pricing without adding services outside the approved architecture.
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+### Monthly Infrastructure Cost Estimate
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+| Item | USD/month |
+| --- | ---: |
+| API Gateway (REST + WebSocket) | 0.08 |
+| AWS Lambda | 0.01 |
+| Amazon SQS | 0.26 |
+| Amazon DynamoDB | 0.05 |
+| Amazon S3 | 0.03 |
+| Amazon CloudFront (web + REST API/webhook) | 0.17 |
+| Amazon Cognito | 0.00 |
+| AWS WAF (1 Global Web ACL, 2 rules, 22,000 requests) | 7.01 |
+| CloudWatch, SNS, CloudTrail, Parameter Store | 0.84 |
+| **Total before tax** | **8.45** |
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+[AWS Pricing Calculator – OmniInbox in Sydney](https://calculator.aws/#/estimate?id=2ec318ee48e87a4d9bcf951d3d545e9e7c58b79f)
+
+## 7. Risk Assessment
+
+### Risk Matrix
+
+| Risk | Likelihood | Impact |
+| --- | --- | --- |
+| Connection drop or message processing failure | Medium | High |
+| Unauthorized access | Medium | High |
+| Cost exceeding budget | Medium | Medium |
+
+### Mitigation Measures
+Use SQS queues and retry/DLQ policies; enforce Cognito authentication and least-privilege IAM roles; filter traffic with WAF at CloudFront and guard against direct REST API origin access. Configure CloudWatch error alarms and AWS Budgets at **$10/month** with alerts at 80% and 100%.
+
+### Contingency Plan
+Retain failed messages in the DLQ for reprocessing after resolution. Allow agents to reload conversations if the WebSocket connection drops.
+
+## 8. Expected Outcomes
+
+### Technical Deliverables
+A working demo supporting live two-way Telegram messaging alongside simulated multichannel flows in a single unified inbox with conversation status and assignment tracking.
+
+### Long-Term Value
+As the store integrates more sales channels, staff can continue to use the same inbox and conversation assignment process.

@@ -1,31 +1,29 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-12-16
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+## CloudFront giảm tải cho máy chủ gốc như thế nào khi phát hành GTA VI?
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+**Người đăng** Phạm Hoài Nam · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2348790899219202/)
 
-Các điểm chính cần nắm:
+Khi GTA VI mở tải trước, nhiều người chơi cùng yêu cầu các phần giống nhau của bộ cài. Nếu máy chủ gốc (origin) phải gửi lại dữ liệu cho từng người, lưu lượng tại nguồn sẽ tăng rất nhanh. Bài viết của Phạm Hoài Nam dùng tình huống này để giải thích cách một mạng phân phối nội dung (CDN) chia sẻ công việc giữa các điểm phân phối.
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+### Một triệu yêu cầu, bao nhiêu lượt truy xuất nguồn?
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+Giả sử một triệu yêu cầu đều có thể lưu vào bộ nhớ đệm (cache). Mỗi tầng chỉ chuyển tiếp những yêu cầu mà nó chưa đáp ứng được. Ví dụ trong bài sử dụng ba tỷ lệ giả định.
 
-...Hình ảnh...
+| Tầng bộ nhớ đệm | Yêu cầu nhận được | Tỷ lệ đáp ứng tại chỗ | Yêu cầu chuyển tiếp |
+| --- | ---: | ---: | ---: |
+| Edge Cache | 1.000.000 | 95% | 50.000 |
+| Regional Edge Cache | 50.000 | 80% | 10.000 |
+| Origin Shield | 10.000 | 90% | 1.000 |
 
-...Link...
+Trong ví dụ này, chỉ **1.000 yêu cầu** đến máy chủ gốc. Nếu bỏ tầng Origin Shield và giữ nguyên các giả định khác, con số này là 10.000. Đây là phép tính minh họa. Số lượt truy xuất nguồn thực tế còn phụ thuộc vào cách CloudFront xử lý các yêu cầu đến cùng lúc.
 
-...Hướng dẫn...
+### Khi nhiều người cùng yêu cầu một tệp mới
+
+Giả sử nhiều người cùng tải một tệp khi bộ nhớ đệm còn trống. Với các yêu cầu đủ điều kiện và có cùng khóa bộ nhớ đệm (cache key), CloudFront có thể gộp chúng lại để dùng chung kết quả của lần truy xuất đầu tiên. Cơ chế này được gọi là *request collapsing*.

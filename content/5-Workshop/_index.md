@@ -1,31 +1,32 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-12-08
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
+draft: false
+params:
+  owner: "Trung Nam"
+  contributors: ["Vi","Hoài Nam","Duy","Nhật Anh"]
+  report_section: "5"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+# OmniInbox — Serverless Omnichannel Customer Support Inbox on AWS
 
 #### Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+Small and medium online stores often receive customer messages scattered across multiple platforms. With a small team, switching between apps leads to missed inquiries, slow responses, and duplicate replies to the same customer. Managers also lack a clear way to track conversation status and agent ownership.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+**OmniInbox** addresses this with a unified inbox built on **AWS Serverless**, enabling agents to read, assign, and reply in real time from a single web interface. This workshop integrates **Telegram** as a live channel alongside three simulated channels (**Shopee, Zalo, WebChat**) to demonstrate omnichannel handling. Throughout this section, you will manually deploy, test, measure and optimize costs, clean up resources, and recreate the stack with **AWS CDK**.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+The workshop deploys regional resources in **Asia Pacific (Sydney)** (ap-southeast-2).
 
-#### Content
+#### Contents
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Introduction](1-introduction/)
+2. [Prerequisites](2-prerequisites/)
+3. [Manual Deployment](3-manual-deployment/)
+4. [Testing & Demo](4-testing-demo/)
+5. [Cost Optimization](5-cost-optimization/)
+6. [Clean Up](6-manual-cleanup/)
+7. [AWS CDK](7-cdk-recreation/)

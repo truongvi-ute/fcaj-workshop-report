@@ -1,57 +1,87 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 9 Objectives
 
-### Week 9 Objectives:
+* Develop the project idea and divide responsibilities among team members.
+* Design the system architecture, estimate costs, and assess operational risks for OmniInbox.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Discuss project ideas<br>- Agree on the project topic and scope<br>- Divide responsibilities among team members | 23/11/2026 | 23/11/2026 | [AWS Serverless Architecture](https://aws.amazon.com/architecture/serverless/) |
+| 3 | - Analyze system requirements<br>&emsp;+ Identify core features<br>&emsp;+ Select suitable AWS services<br>&emsp;+ Define security requirements<br>- Choose an architecture for the system | 24/11/2026 | 24/11/2026 | [AWS Architecture Center](https://aws.amazon.com/architecture/) |
+| 4 | - Design the architecture diagram in draw.io<br>&emsp;+ Identify system components<br>&emsp;+ Map data flows<br>&emsp;+ Add security and monitoring components<br>- Review and finalize the architecture diagram | 25/11/2026 | 25/11/2026 | [Draw.io](https://app.diagrams.net/)<br>[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) |
+| 5 | - Estimate costs using AWS Pricing Calculator<br>&emsp;+ Define the expected usage<br>&emsp;+ Estimate traffic volume<br>&emsp;+ Calculate the cost of each service<br>- Set an operating budget | 26/11/2026 | 26/11/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
+| 6 | Assess the risks of lost connections, message processing failures, and budget overruns. Identify a response for each scenario. | 27/11/2026 | 27/11/2026 | [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) |
 
+### Week 9 Achievements
 
-### Week 9 Achievements:
+* Agreed on the concept for **OmniInbox – A Multichannel Customer Support System** and divided the work among team members.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Defined my responsibilities for the project
+  * Design and maintain the system architecture.
+  * Implement security services and manage access permissions.
+  * Estimate, monitor, and optimize AWS costs.
+  * Assess risks and help integrate the system components.
 
-* Successfully created and configured an AWS Free Tier account.
+* Evaluated the requirements and selected a **serverless, event-driven architecture** for OmniInbox to
+  * Reduce the effort required to manage and operate servers.
+  * Scale resources automatically as demand changes.
+  * Support asynchronous message processing.
+  * Reduce dependencies between system components.
+  * Optimize costs for an application with low and variable traffic.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Selected AWS services for each system component.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+  | Component | AWS services |
+  | --- | --- |
+  | Frontend and content delivery | Amazon S3, CloudFront |
+  | APIs and business logic | API Gateway, Lambda |
+  | Message queuing | Amazon SQS |
+  | Database | Amazon DynamoDB |
+  | Authentication and access control | Amazon Cognito, IAM |
+  | Sensitive configuration management | SSM Parameter Store |
+  | Web application protection | AWS WAF |
+  | Monitoring and alerts | CloudWatch, SNS, CloudTrail |
+  | AI-assisted replies (optional) | Amazon Bedrock |
 
-* Used AWS CLI to perform basic operations such as:
+* Completed the system architecture diagram in **draw.io** using AWS Architecture Icons to illustrate six workflows
+  * Accessing the website.
+  * Signing in and authenticating users.
+  * Receiving and processing messages.
+  * Delivering real-time updates.
+  * Sending replies to customers.
+  * Monitoring the system and sending alerts.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+* Defined the system's security approach
+  * Use Amazon Cognito to authenticate support agents.
+  * Apply the principle of least privilege when designing IAM roles for Lambda.
+  * Store sensitive configuration values as SecureString parameters in Parameter Store.
+  * Use AWS WAF with CloudFront to filter incoming requests.
+  * Use CloudTrail to track changes to AWS resources.
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Estimated operating costs for the **Asia Pacific (Sydney)** Region using the following assumptions.
+
+  | Parameter | Estimate |
+  | --- | ---: |
+  | Support agents | 2 |
+  | Messages | 6,000 per month |
+  | REST API and webhook requests | 12,000 per month |
+  | Static content requests | 10,000 per month |
+  | Baseline operating cost | **USD 8.45 per month** |
+  | Proposed budget | **USD 10 per month** |
+
+* Proposed using AWS Budgets to monitor spending at two alert thresholds
+  * **80% of the budget** corresponds to USD 8.
+  * **100% of the budget** corresponds to USD 10.
+
+* Identified two ways to recover from interruptions in message delivery.
+  * If a WebSocket connection drops, agents can reload the conversation to retrieve saved messages.
+  * If processing fails repeatedly, the system can move the message to a dead-letter queue for another attempt once the cause is resolved.

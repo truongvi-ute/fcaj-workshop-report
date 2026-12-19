@@ -1,58 +1,83 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 6
 
-### Mục tiêu tuần 6:
+* Tìm hiểu các cơ chế bảo mật và mã hóa dữ liệu trên AWS.
+* Nắm được cách quản lý thông tin nhạy cảm, xác thực người dùng và theo dõi hoạt động trên tài khoản AWS.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu Module 9 – Security<br>&emsp;+ Data Protection<br>&emsp;+ Encryption at Rest<br>&emsp;+ Encryption in Transit<br>- Tìm hiểu AWS Key Management Service (KMS) | 02/11/2026 | 02/11/2026 | [AWS Skill Builder](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials)<br>[AWS KMS](https://000033.awsfcaj.com/) |
+| 3 | - Tìm hiểu AWS Systems Manager Parameter Store<br>&emsp;+ String, StringList và SecureString<br>&emsp;+ Standard và Advanced Parameters<br>&emsp;+ Phân quyền truy cập Parameter<br>- So sánh Parameter Store và AWS Secrets Manager | 03/11/2026 | 03/11/2026 | [Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) |
+| 4 | - Tìm hiểu Amazon Cognito<br>&emsp;+ User Pool và Identity Pool<br>&emsp;+ App Client<br>&emsp;+ Password Policy<br>&emsp;+ Multi-Factor Authentication (MFA)<br>- Tìm hiểu quy trình quản lý tài khoản người dùng | 04/11/2026 | 04/11/2026 | [Amazon Cognito](https://000141.awsfcaj.com/) |
+| 5 | - Tìm hiểu JSON Web Token (JWT)<br>&emsp;+ Header, Payload và Signature<br>&emsp;+ ID Token và Access Token<br>&emsp;+ Refresh Token<br>- Tìm hiểu quy trình đăng nhập và duy trì phiên đăng nhập với Cognito | 05/11/2026 | 05/11/2026 | [Cognito Tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html) |
+| 6 | - Tìm hiểu AWS CloudTrail<br>&emsp;+ Event History<br>&emsp;+ Management Events<br>&emsp;+ Data Events<br>&emsp;+ Trail<br>- Tìm hiểu cách tra cứu lịch sử hoạt động trên tài khoản AWS | 06/11/2026 | 06/11/2026 | [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) |
 
+### Kết quả đạt được tuần 6
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Phân biệt được hai hình thức mã hóa dữ liệu trên AWS
+  * **Encryption at Rest** bảo vệ dữ liệu khi lưu trữ trên Amazon S3, Amazon EBS và Amazon DynamoDB.
+  * **Encryption in Transit** bảo vệ dữ liệu trong quá trình truyền tải thông qua HTTPS và TLS.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu được chức năng của **AWS Key Management Service (KMS)** trong việc tạo, quản lý và kiểm soát quyền sử dụng khóa mã hóa.
+  * **AWS Owned Keys** là khóa do AWS sở hữu và quản lý.
+  * **AWS Managed Keys** là khóa được dịch vụ AWS tạo và quản lý trong tài khoản khách hàng.
+  * **Customer Managed Keys** là khóa do khách hàng chủ động tạo, cấu hình và quản lý quyền sử dụng.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Nắm được các kiểu dữ liệu trong **AWS Systems Manager Parameter Store**.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+  | Kiểu dữ liệu | Chức năng |
+  | --- | --- |
+  | String | Lưu trữ chuỗi văn bản thông thường |
+  | StringList | Lưu trữ danh sách giá trị phân cách bằng dấu phẩy |
+  | SecureString | Lưu trữ giá trị được mã hóa bằng AWS KMS |
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+* Phân biệt được **Parameter Store và AWS Secrets Manager**.
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+  | Tiêu chí | Parameter Store | Secrets Manager |
+  | --- | --- | --- |
+  | Mục đích | Quản lý tham số cấu hình | Quản lý thông tin bí mật |
+  | Mã hóa | AWS KMS với SecureString | AWS KMS |
+  | Tự động xoay vòng bí mật | Không tích hợp sẵn | Có hỗ trợ |
+  | Chi phí | Miễn phí lưu trữ tham số Standard | Tính phí theo số lượng secret và lượt gọi API |
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+* Hiểu được các thành phần và tính năng của **Amazon Cognito**
+  * **User Pool** quản lý tài khoản và xác thực người dùng.
+  * **Identity Pool** cung cấp thông tin xác thực AWS tạm thời để truy cập tài nguyên được cấp quyền.
+  * **App Client** cấu hình cách ứng dụng tương tác với User Pool.
+  * **Password Policy** quy định độ dài và độ phức tạp của mật khẩu.
+  * **MFA** bổ sung bước xác thực nhằm tăng cường bảo mật tài khoản.
 
+* Nắm được cấu trúc của **JSON Web Token (JWT)** do Cognito ký gồm ba thành phần
+  * **Header** chứa thông tin về loại token và thuật toán ký.
+  * **Payload** chứa các thông tin như định danh người dùng, quyền truy cập và thời gian hết hạn, tùy loại token.
+  * **Signature** là chữ ký giúp kiểm tra tính toàn vẹn và nguồn gốc của token.
 
+* Phân biệt được ba loại token trong Amazon Cognito.
+
+  | Loại token | Chức năng |
+  | --- | --- |
+  | ID Token | Chứa thông tin định danh của người dùng |
+  | Access Token | Cho phép truy cập các tài nguyên được cấp quyền |
+  | Refresh Token | Sử dụng để lấy ID Token và Access Token mới |
+
+* Hiểu được quy trình xác thực người dùng với Amazon Cognito
+  * Người dùng nhập thông tin đăng nhập trên ứng dụng.
+  * Cognito kiểm tra thông tin và thực hiện xác thực.
+  * Sau khi xác thực thành công, Cognito trả về các token.
+  * Ứng dụng sử dụng Access Token để gửi yêu cầu đến API được bảo vệ.
+  * Khi token hết hạn, ứng dụng có thể sử dụng Refresh Token còn hiệu lực để duy trì phiên đăng nhập.
+
+* Nắm được chức năng của **AWS CloudTrail**
+  * **Event History** hỗ trợ tra cứu các sự kiện quản trị trong 90 ngày gần nhất theo từng Region.
+  * **Management Events** ghi nhận các thao tác quản trị tài nguyên AWS.
+  * **Data Events** ghi nhận các thao tác trên dữ liệu khi được cấu hình.
+  * **Trail** cho phép lưu trữ nhật ký hoạt động lâu dài trên Amazon S3.

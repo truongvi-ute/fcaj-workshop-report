@@ -1,58 +1,31 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+date: 2026-12-14
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-### Mục tiêu tuần 12:
+### Mục tiêu tuần 12
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Áp dụng kiến thức từ [tuần 11](../1.11-week11/) để kiểm thử AWS WAF trên CloudFront và truy vết thay đổi cấu hình của OmniInbox.
+* Phân tích chi phí AWS WAF, xác định cách tách môi trường thử nghiệm AWS CDK và rà soát quy trình dọn dẹp tài nguyên.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần
 
+| Thứ | Công việc | Ngày theo kế hoạch | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Rà soát luồng truy cập từ CloudFront đến S3 và REST API. | 14/12/2026 | 14/12/2026 | [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html) |
+| 3 | Kiểm thử AWS WAF, đối chiếu kết quả trên CloudWatch và tra cứu sự kiện trong CloudTrail. | 15/12/2026 | 15/12/2026 | [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-associating-aws-resource.html)<br>[AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) |
+| 4 | Tính tỷ trọng chi phí AWS WAF trong tổng dự toán và so sánh chi phí vận hành với ngân sách tháng. | 16/12/2026 | 16/12/2026 | [Đề xuất dự án](../../2-proposal/)<br>[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=2ec318ee48e87a4d9bcf951d3d545e9e7c58b79f) |
+| 5 | Rà soát cách phân biệt tài nguyên của môi trường thử nghiệm AWS CDK với bản demo triển khai thủ công. | 17/12/2026 | 16/12/2026 | [AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/stacks.html) |
+| 6 | Rà soát thứ tự dọn dẹp sau buổi demo và xác định các tài nguyên dùng chung cần giữ lại. | 18/12/2026 | 16/12/2026 | [Quản lý tài nguyên AWS](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/checklistforunwantedcharges.html) |
 
-### Kết quả đạt được tuần 12:
+### Kết quả đạt được tuần 12
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Kiểm tra được cách CloudFront chuyển yêu cầu tải giao diện đến S3 và yêu cầu gọi API đến API Gateway.
+* Đối chiếu phản hồi HTTP với chỉ số trên CloudWatch để xác định nhóm quy tắc AWS WAF đã chặn yêu cầu.
+* Tra cứu thời điểm tạo Web ACL trong CloudTrail và xác nhận nhật ký được lưu trên S3.
+* Trong [dự toán tuần 9](../1.9-week9/), AWS WAF chiếm **7,01 USD trên 8,45 USD/tháng** (khoảng 83,0%). Tổng dự toán thấp hơn ngân sách 10 USD/tháng là **1,55 USD**, chưa tính Amazon Bedrock và thuế.
+* Xác định cách phân biệt hai môi trường bằng tên và thẻ tài nguyên. Môi trường thử nghiệm CDK cần có bảng dữ liệu, đường dẫn Parameter Store và bot Telegram riêng để tránh ảnh hưởng đến bản demo.
+* Xác định thứ tự dọn dẹp sau khi kết thúc demo. Trước tiên cần lưu dữ liệu cần thiết, dừng nguồn gửi tin và kiểm tra các tin còn trong hàng đợi. Các tài nguyên dùng chung như bucket lưu nhật ký và chủ đề SNS cần được giữ lại.

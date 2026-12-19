@@ -1,31 +1,30 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-12-16
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+## Why does the API return HTML when the frontend works?
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+**Posted by** Khanh Duy · [Read the original post on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2364832274281731/)
 
-Key points to know:
+In Khanh Duy’s example, a React page loads successfully, but the application fails when it tries to read product data. The browser reports *Unexpected token '<'* because the response begins with an HTML tag where the application expects JSON.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Where did the 404 become a 200?
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+CloudFront routes paths beginning with **/prod/** to API Gateway and sends other requests to S3 for the frontend. To support page refreshes on React routes, the example uses a custom error response that serves **/index.html** with status 200 for a 403 or 404.
 
-...Image...
+That error rule applies to the entire CloudFront distribution. It can therefore replace an API error as well.
 
-...Link...
+| Where the response is observed | HTTP status | Response body |
+| --- | --- | --- |
+| API Gateway when a product is missing | 404 Not Found | A JSON message explaining that the product was not found |
+| Browser after CloudFront replaces the error page | 200 OK | HTML for the React application |
 
-...Guide...
+### How to diagnose and fix the issue
+
+1. Open **Network** in the browser’s developer tools. Select the failing request and inspect the URL, HTTP status, *Content-Type* header, and the body in the **Response** tab.
+2. Check the routing rules and the path sent to API Gateway. If the request already includes **/prod**, adding the prefix again can produce **/prod/prod/products**.
+3. Rewrite only frontend routes to **/index.html**. Preserve the API’s status code and error body, then test both successful and failed requests.

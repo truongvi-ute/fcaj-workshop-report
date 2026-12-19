@@ -1,31 +1,30 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-12-16
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+## Vì sao API trả về HTML dù giao diện vẫn hoạt động?
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+**Người đăng** Khánh Duy · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2364832274281731/)
 
-Các điểm chính cần nắm:
+Trong ví dụ của Khánh Duy, trang React vẫn mở bình thường nhưng ứng dụng gặp lỗi khi đọc dữ liệu sản phẩm. Trình duyệt báo *Unexpected token '<'* vì ký tự đầu tiên trong phản hồi là dấu mở thẻ HTML, trong khi ứng dụng chờ dữ liệu JSON.
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+### Lỗi 404 đã biến thành 200 ở đâu?
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+CloudFront chuyển các yêu cầu có đường dẫn bắt đầu bằng **/prod/** đến API Gateway. Các yêu cầu còn lại được chuyển đến S3 để tải giao diện. Để người dùng có thể tải lại một trang React, người triển khai đã cấu hình CloudFront trả về **/index.html** với mã 200 khi gặp lỗi 403 hoặc 404.
 
-...Hình ảnh...
+Quy tắc xử lý lỗi này áp dụng cho toàn bộ bản phân phối CloudFront, nên nó cũng có thể thay đổi phản hồi của API.
 
-...Link...
+| Điểm kiểm tra | Mã HTTP | Nội dung phản hồi |
+| --- | --- | --- |
+| API Gateway khi không tìm thấy sản phẩm | 404 Not Found | JSON thông báo sản phẩm không tồn tại |
+| Trình duyệt sau khi CloudFront thay trang lỗi | 200 OK | Nội dung HTML của trang React |
 
-...Hướng dẫn...
+### Cách kiểm tra và xử lý
+
+1. Mở thẻ **Network** trong công cụ dành cho nhà phát triển của trình duyệt. Chọn yêu cầu bị lỗi và kiểm tra URL, mã HTTP, trường *Content-Type* cùng nội dung trong thẻ **Response**.
+2. Kiểm tra quy tắc định tuyến và đường dẫn gửi đến API Gateway. Nếu yêu cầu đã chứa **/prod**, việc thêm tiền tố này lần nữa có thể tạo ra đường dẫn **/prod/prod/products**.
+3. Chỉ chuyển các đường dẫn của giao diện về **/index.html**. Giữ nguyên mã trạng thái và nội dung lỗi của API, sau đó kiểm thử lại cả trường hợp thành công lẫn thất bại.

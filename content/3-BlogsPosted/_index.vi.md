@@ -1,22 +1,27 @@
 ---
-title: "Các bài blogs đã đăng"
-date: 2024-01-01
+title: "Các bài blog đã đăng"
+date: 2026-12-16
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}  
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Ba bài viết dưới đây được các thành viên nhóm OmniInbox chia sẻ trên AWS Study Group VN. Hai bài đầu phân tích cách CloudFront phân phối nội dung và xử lý phản hồi từ API. Trong bài thứ ba, em dùng AWS Pricing Calculator để so sánh chi phí của hai cấu hình backend serverless.
 
-Tại đây sẽ là phần liệt kê, giới thiệu các blogs mà các bạn đã đăng trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). Ví dụ:
+### [Blog 1 – CloudFront giảm tải cho máy chủ gốc như thế nào khi phát hành GTA VI?](3.1-blog1/)
 
-###  [Blog 1 - SESSION POLICIES TRONG AMAZON EKS POD IDENTITY](3.1-Blog1/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+Khi nhiều người cùng tải một trò chơi dung lượng lớn, mỗi lượt tải có cần truy xuất máy chủ gốc? Bài viết giải thích cách CloudFront tái sử dụng dữ liệu qua nhiều tầng bộ nhớ đệm và gộp các yêu cầu trùng nhau.
 
-###  [Blog 2 - ...](3.2-Blog2/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+**Người đăng** Phạm Hoài Nam · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2348790899219202/)
 
-###  [Blog 3 - ...](3.3-Blog3/)
-Blog này giới thiệu Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+### [Blog 2 – Vì sao API trả về HTML dù giao diện vẫn hoạt động?](3.2-blog2/)
+
+Một yêu cầu tìm sản phẩm có thể nhận mã 200 kèm trang giao diện, dù API đã trả lỗi 404. Bài viết chỉ ra cách lần theo phản hồi khi Amazon S3 và API Gateway dùng chung một tên miền qua CloudFront.
+
+**Người đăng** Khánh Duy · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2364832274281731/)
+
+### [Blog 3 – Tối ưu chi phí backend serverless với 3 triệu yêu cầu mỗi tháng](3.3-blog3/)
+
+Với cùng số lượt gọi, hai cấu hình cho ra dự toán 62,26 USD và 12,73 USD mỗi tháng. Em phân tích bốn khoản giảm nhiều nhất và lý do chi phí DynamoDB lại tăng nhẹ.
+
+**Người đăng** Nguyễn Đoàn Trường Vĩ · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)

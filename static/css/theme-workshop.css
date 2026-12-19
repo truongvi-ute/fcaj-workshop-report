@@ -226,3 +226,30 @@ div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
 }
+
+.workshop-shot-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  border: 1px dashed #8493a1;
+  border-radius: 4px;
+  background: #f5f7f9;
+  color: #364554;
+}
+
+.workshop-shot-placeholder > .fa-image {
+  font-size: 1.75rem;
+  color: #677887;
+}
+
+.workshop-shot-placeholder strong,
+.workshop-shot-placeholder span > span {
+  display: block;
+}
+
+.workshop-shot-placeholder code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

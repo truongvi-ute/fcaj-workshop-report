@@ -1,125 +1,94 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-21
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## Bài thu hoạch “AWS Student Community Day Vietnam 2026”
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+### Mục đích của sự kiện
 
-### Mục Đích Của Sự Kiện
+- Kết nối sinh viên yêu thích điện toán đám mây và trí tuệ nhân tạo tại Việt Nam.
+- Giúp sinh viên tiếp cận kinh nghiệm thực tế về bảo mật trên môi trường Cloud.
+- Chia sẻ kinh nghiệm học tập, phát triển kỹ năng và xây dựng cộng đồng AWS tại các trường đại học.
+- Khuyến khích sinh viên chia sẻ kiến thức và định hướng nghề nghiệp trong lĩnh vực Cloud Computing và AI.
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### Đơn vị tổ chức và diễn giả
 
-### Danh Sách Diễn Giả
+Bốn AWS Student Builder Group tại TP. Hồ Chí Minh cùng tổ chức sự kiện.
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+| Đơn vị | Trường |
+| --- | --- |
+| AWS Student Builder Group HCMUTE | Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh |
+| AWS Student Builder Group SGU | Trường Đại học Sài Gòn |
+| AWS Student Builder Group HUFLIT | Trường Đại học Ngoại ngữ – Tin học TP. Hồ Chí Minh |
+| AWS Student Builder Group PTIT | Học viện Công nghệ Bưu chính Viễn thông |
 
-### Nội Dung Nổi Bật
+Đại diện sinh viên của cả bốn trường đều tham gia trình bày.
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+- **HCMUTE** – Nguyễn Hoàng Phúc và Hồ Đăng Thái Duy.
+- **SGU** – Gia Hao Truong và Lương Cẩm Đào.
+- **HUFLIT** – Trung Kiên.
+- **PTIT** – Trần Đoàn Công Lý và Thi Lê Ngọc.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+### Nội dung nổi bật
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Câu chuyện đồng hành cùng những nhà phát triển trẻ
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Phiên mở đầu đề cập đến cách sinh viên tích lũy kinh nghiệm trong quá trình học. Bên cạnh việc xây dựng nền tảng chuyên môn, sinh viên có thể chọn một bài toán thực tế, thử xây dựng giải pháp và trình bày lại những gì đã làm để nhận góp ý từ cộng đồng.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Bảo mật môi trường điện toán đám mây doanh nghiệp
 
-#### Domain-Driven Design (DDD)
+Phần trình bày tập trung vào vai trò của bảo mật khi doanh nghiệp đưa hệ thống lên Cloud. Từ chủ đề này, em liên hệ với các kiến thức đã học trên AWS.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+- Phân định trách nhiệm bảo mật giữa nhà cung cấp dịch vụ và khách hàng.
+- Quản lý danh tính và cấp quyền theo nguyên tắc đặc quyền tối thiểu (Least Privilege).
+- Bảo vệ dữ liệu và thông tin nhạy cảm.
+- Theo dõi hoạt động của người dùng và các thay đổi đối với tài nguyên.
 
-#### Event-Driven Architecture
+#### Chia sẻ từ các AWS Student Builder Group
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+Đại diện của bốn trường lần lượt chia sẻ về hành trình học tập, những hoạt động đã triển khai tại trường và kinh nghiệm phát triển cộng đồng.
 
-#### Compute Evolution
+Trong phần trình bày của HCMUTE, Hồ Đăng Thái Duy kể lại quá trình phát triển từ AWS Cloud Club đến AWS Student Builder Group với 55 thành viên sau một năm hoạt động. Nguyễn Hoàng Phúc chia sẻ cách vượt qua sự e ngại khi bắt đầu, chủ động nhận thử thách mới và học hỏi qua từng hoạt động.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+#### Giao lưu và tương tác
 
-#### Amazon Q Developer
+- **Quiz Quest** giúp người tham dự ôn lại kiến thức thông qua các câu hỏi về công nghệ.
+- **Word Quest** tạo cơ hội để người tham dự cùng tìm và nhận diện các từ khóa.
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+### Những kiến thức học được
 
-### Những Gì Học Được
+#### Kiến thức chuyên môn
 
-#### Tư Duy Thiết Kế
+Em hiểu rõ hơn vì sao cần xem xét bảo mật ngay từ giai đoạn thiết kế kiến trúc. Với mỗi chức năng, em cần xác định ai được phép sử dụng, chức năng đó cần truy cập dữ liệu nào và làm thế nào để tra cứu các thao tác khi cần.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+#### Kỹ năng mềm
 
-#### Kiến Trúc Kỹ Thuật
+- Trình bày vấn đề kỹ thuật bằng ví dụ gần gũi với người nghe.
+- Chia sẻ cả khó khăn và cách giải quyết để người khác có thể rút kinh nghiệm.
+- Lắng nghe phản hồi từ những người có chuyên môn và góc nhìn khác nhau.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+#### Định hướng phát triển bản thân
 
-#### Chiến Lược Hiện Đại Hóa
+- Chủ động tham gia các hoạt động chuyên môn ngoài chương trình đào tạo tại trường.
+- Duy trì thói quen tự học và cập nhật công nghệ.
+- Tích lũy kinh nghiệm thông qua dự án cá nhân và các hoạt động cộng đồng.
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+### Ứng dụng vào công việc
 
-### Ứng Dụng Vào Công Việc
+- Rà soát quyền truy cập và cách quản lý thông tin nhạy cảm khi thiết kế hệ thống trên AWS.
+- Sử dụng sơ đồ kiến trúc để giải thích luồng dữ liệu và lý do lựa chọn từng dịch vụ.
+- Ghi lại các vấn đề còn vướng mắc và chủ động trao đổi để nhận góp ý trong quá trình thực hiện dự án.
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+### Trải nghiệm khi tham gia sự kiện
 
-### Trải nghiệm trong event
+Là sinh viên Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh, em đặc biệt quan tâm đến phần chia sẻ của các đại diện HCMUTE. Câu chuyện về năm đầu tiên xây dựng cộng đồng giúp em hình dung rõ hơn những việc một sinh viên có thể làm khi mới bắt đầu học AWS.
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Điều em nhớ nhất là cách các bạn dùng chính trải nghiệm của mình để chia sẻ kiến thức. Một bài thực hành, một lỗi đã tìm ra nguyên nhân hay một quyết định thiết kế đều có thể trở thành chủ đề hữu ích cho những người đang gặp vấn đề tương tự.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Sau sự kiện, em muốn tập trình bày ngắn gọn những gì mình đã thử, kết quả thu được và phần còn chưa hiểu rõ. Đây cũng là cách để em rèn luyện sự tự tin khi trao đổi về các vấn đề kỹ thuật.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+<img src="/images/4-EventParticipated/aws-student-community-day-vietnam-2026.png" alt="Hai người tham dự cầm thẻ khách tại AWS Student Community Day Vietnam 2026" width="800" height="600" loading="lazy" style="max-width: 100%; height: auto;">

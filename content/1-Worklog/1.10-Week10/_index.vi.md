@@ -1,59 +1,57 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 10
 
-### Mục tiêu tuần 10:
+* Triển khai cơ chế xác thực, quản lý thông tin nhạy cảm và phân quyền truy cập cho hệ thống OmniInbox.
+* Áp dụng các nguyên tắc bảo mật trên AWS vào dự án thực tế.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc cần triển khai trong tuần này
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Triển khai Amazon Cognito<br>&emsp;+ User Pool<br>&emsp;+ App Client<br>&emsp;+ Phương thức xác thực | 30/11/2026 | 30/11/2026 | [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html) |
+| 3 | - Quản lý tài khoản người dùng<br>&emsp;+ Khởi tạo tài khoản nhân viên<br>&emsp;+ Thiết lập chính sách mật khẩu<br>- Kiểm tra chức năng đăng nhập | 01/12/2026 | 01/12/2026 | [Cognito User Management](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html) |
+| 4 | - Triển khai SSM Parameter Store<br>&emsp;+ Quản lý thông tin nhạy cảm<br>&emsp;+ Mã hóa dữ liệu bằng AWS KMS<br>- Kiểm tra quyền truy cập tham số | 02/12/2026 | 02/12/2026 | [SSM Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html) |
+| 5 | - Xây dựng IAM Roles cho các dịch vụ AWS<br>&emsp;+ AWS Lambda<br>&emsp;+ Amazon API Gateway<br>- Cấu hình IAM Policies theo chức năng | 03/12/2026 | 03/12/2026 | [AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) |
+| 6 | - Rà soát cấu hình bảo mật<br>&emsp;+ Trust Policy<br>&emsp;+ Permission Policy<br>&emsp;+ Phạm vi truy cập tài nguyên<br>- Đối chiếu các tài nguyên đã triển khai với sơ đồ kiến trúc | 04/12/2026 | 04/12/2026 | [IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
 
+### Kết quả đạt được tuần 10
 
-### Kết quả đạt được tuần 10:
+* Triển khai các thành phần xác thực và phân quyền cho hệ thống OmniInbox tại Region **Asia Pacific (Sydney)**.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Sử dụng **Amazon Cognito** để quản lý và xác thực tài khoản nhân viên.
+  * Thiết lập cơ chế đăng nhập bằng email và mật khẩu.
+  * Giới hạn quyền tạo tài khoản cho quản trị viên.
+  * Khởi tạo hai tài khoản nhân viên phục vụ thử nghiệm.
+  * Kiểm tra khả năng đăng nhập và trạng thái xác thực của người dùng.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu được vai trò của các loại token trong quá trình xác thực và duy trì phiên đăng nhập.
+  * **ID Token** chứa thông tin định danh người dùng.
+  * **Access Token** phục vụ việc kiểm soát quyền truy cập.
+  * **Refresh Token** cho phép làm mới phiên xác thực.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Sử dụng **SSM Parameter Store** để quản lý tập trung các thông tin nhạy cảm của hệ thống, bao gồm khóa xác thực Webhook, khóa xác thực Origin và Telegram Bot Token.
+  * Mã hóa thông tin nhạy cảm bằng SecureString kết hợp AWS KMS.
+  * Hạn chế nguy cơ lộ thông tin xác thực trong mã nguồn.
+  * Quản lý quyền truy cập thông qua IAM Policies.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Xây dựng hệ thống phân quyền cho các dịch vụ AWS.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+  | Dịch vụ | Số lượng IAM Role | Mục đích |
+  | --- | ---: | --- |
+  | AWS Lambda | 5 | Phân quyền riêng cho từng chức năng xử lý nghiệp vụ |
+  | Amazon API Gateway | 1 | Cho phép ghi nhật ký hoạt động lên CloudWatch |
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+* Áp dụng nguyên tắc **Least Privilege** trong quá trình xây dựng IAM Policies.
+  * Chỉ cấp các quyền cần thiết cho từng chức năng.
+  * Giới hạn phạm vi truy cập theo tài nguyên cụ thể.
+  * Phân biệt vai trò của Trust Policy và Permission Policy.
+  * Hạn chế sử dụng các chính sách cấp quyền toàn phần.
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Nắm được cách kết hợp Amazon Cognito, IAM, SSM Parameter Store và AWS KMS để xây dựng cơ chế bảo mật cho ứng dụng Serverless.

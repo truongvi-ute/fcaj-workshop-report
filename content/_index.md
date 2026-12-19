@@ -19,13 +19,13 @@ chapter: false
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** 23110CLC
+&emsp; **Class:** UTE-SS4
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 12/08/2025 to 12/11/2025
+&emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
 
 ![Your profile picture](/images/avatar.jpg)
 
@@ -33,7 +33,7 @@ chapter: false
 
 1.  [Worklog](1-Worklog/)
 2.  [Proposal](2-Proposal/)
-3.  [BlogsPosted](3-BlogsPosted/)
+3.  [Published Blog Posts](3-blogsposted/)
 4.  [Events Participated](4-EventParticipated/)
 5.  [Workshop](5-Workshop/)
 6.  [Self-evaluation](6-Self-evaluation/)
