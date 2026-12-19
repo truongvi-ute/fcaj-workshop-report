@@ -11,11 +11,6 @@ params:
   report_section: "5.4.2"
 ---
 
-<!-- Owner: Vi. Contributors: Trung Nam, Hoài Nam, Duy.
-Updated with Duy's verified test results from 17 December 2026 (E01, E02, E04, E05, and WebSocket ticket tests) alongside E03 from section 5.3.6.
-Images: static/images/5-Workshop/5-4-2/ (relative to docs/report).
--->
-
 ## Objective
 
 Verify edge security and authentication controls for OmniInbox in the `manual-demo` environment (Sydney `ap-southeast-2`, CloudFront `E39MR637G1IOL4` / `dm57eupshw0mv.cloudfront.net`): private S3 access via OAC, uncached API routing through CloudFront + WAF, direct API Gateway origin rejection via `X-Omni-Origin-Verify`, one-time WebSocket ticket authentication (60-second TTL), and Cognito authorization.

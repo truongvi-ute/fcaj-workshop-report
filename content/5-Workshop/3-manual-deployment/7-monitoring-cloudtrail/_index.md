@@ -501,8 +501,6 @@ The API Gateway execution log group is separate from the custom access log group
 
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/07-10-ws-connect-event.png" alt="WebSocket CONNECT event with status 200" >}}
 
-<!-- VI-TRAIL-BEGIN | Vi configures CloudTrail. Trung Nam checks the event and assembles evidence. Both languages use static/images/5-Workshop/5-3-7/. -->
-
 ## Trace configuration changes with AWS CloudTrail {#cloudtrail}
 
 In this section, you will check how AWS CloudTrail delivers account activity logs to Amazon S3 and look up the creation of the OmniInbox web ACL from section **5.3.6**.
@@ -754,5 +752,3 @@ In this part, look up `CreateWebACL` and compare it with the web ACL you created
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/trail-06-event.png" alt="CreateWebACL details showing the event time, wafv2.amazonaws.com event source and us-east-1 Region" >}}
 
 See [creating a trail in the console](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-a-trail-using-the-console-first-time.html), [locating log files](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/get-and-view-cloudtrail-log-files.html) and [searching Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html).
-
-<!-- VI-TRAIL-END -->

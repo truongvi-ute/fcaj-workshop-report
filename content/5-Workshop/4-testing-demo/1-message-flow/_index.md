@@ -12,8 +12,6 @@ params:
   report_section: "5.4.1"
 ---
 
-<!-- Owner: Nhật Anh. Contributors: Duy, Trung Nam. Keep this page in draft while the team reviews both languages and the evidence. -->
-
 Follow one test message from submission to the recipient's screen, then reload the page and check the stored history. **HTTP 200 with `QUEUED` only confirms that Ingest placed the request on the queue.** To verify delivery, match the WebSocket event with the message on screen and the saved history.
 
 > **Frontend #15 in Sydney, 19 December 2026.** The two MF-11 WebChat tests for `SENDING` and `UNKNOWN` passed **2/2** on CloudFront `ccd188e`. The `UNKNOWN` warning now names WebChat correctly. This run covered only those two states.
@@ -267,8 +265,6 @@ Two `NEW_MESSAGE` events with the same version but different `messageId` values 
 
 {{< workshop-screenshot src="images/5-Workshop/5-4-1/10-ui-concurrent.png" alt="One sent reply, one unread message and the new draft" >}}
 
-{{< workshop-screenshot src="images/5-Workshop/5-4-1/10-outbound-concurrency.png" alt="Pending screenshot for the isolated GAP C DynamoDB write-order test; see the timestamped CSV evidence above" >}}
-
 ### MF-11. Pending sends
 
 **Separate test on #14 · Ownership change.** If the API returns `409 CONVERSATION_ASSIGNED_TO_OTHER` before recording the reply, preserve the draft, refresh the owner and stop sending. In R1812, Portal kept the draft in the locked editor and reloaded history contained no outbound message.
@@ -387,5 +383,5 @@ Within each file, for each `kind` and `operation` group, sort `latencyMs` for `o
 
 ### Close the test session
 
-- **Evidence.** Store sanitized measurements under `docs/report/evidence/` with the prefix `5-4-1-`. Redact JWTs, tickets, URL query strings, secrets, account information and customer content before saving. Keep local, manual AWS and CDK results separate.
+- **Evidence.** Save sanitized measurements with the prefix `5-4-1-` (matching the CSV evidence files linked in this workshop). Redact JWTs, tickets, URL query strings, secrets, account information and customer content before saving. Keep local and manual AWS results separate.
 - **Close the session.** Clear the test variables from the process. Restore the original `ALLOW_SIMULATOR` value in the Ingest Lambda configuration and verify it after refreshing the console. If the Telegram webhook reports 403, record the time and correlate CloudFront, WAF, API Gateway and Ingest with [Section 5.4.2](../2-auth-access-security/). The HTTP status alone cannot identify the cause.

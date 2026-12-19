@@ -501,8 +501,6 @@ Execution Log Group do API Gateway tạo riêng, khác với Custom access Log G
 
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/07-10-ws-connect-event.png" alt="Sự kiện WebSocket CONNECT với status 200" >}}
 
-<!-- VI-TRAIL-BEGIN | Vĩ phụ trách cấu hình CloudTrail. Trung Nam đối chiếu sự kiện và tổng hợp minh chứng. Ảnh VI/EN dùng chung trong static/images/5-Workshop/5-3-7/. -->
-
 ## Theo dõi thay đổi cấu hình bằng AWS CloudTrail {#cloudtrail}
 
 Trong phần này, bạn sẽ kiểm tra cách AWS CloudTrail chuyển nhật ký hoạt động của tài khoản đến Amazon S3 và tra cứu lần tạo Web ACL cho OmniInbox ở mục **5.3.6**.
@@ -754,5 +752,3 @@ Trong phần này, bạn sẽ tìm sự kiện `CreateWebACL` và đối chiếu
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/trail-06-event.png" alt="Khung Details của sự kiện CreateWebACL hiển thị thời gian, nguồn wafv2.amazonaws.com và vùng us-east-1" >}}
 
 Tham khảo [tạo trail bằng Console](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-a-trail-using-the-console-first-time.html), [tìm tệp log](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/get-and-view-cloudtrail-log-files.html) và [tra cứu Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html).
-
-<!-- VI-TRAIL-END -->

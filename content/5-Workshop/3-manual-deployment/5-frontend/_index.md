@@ -12,8 +12,6 @@ params:
   report_section: "5.3.5"
 ---
 
-<!-- Owner: Nhật Anh. Contributor: Duy. Keep this draft until the team reviews the screenshots and both editions. -->
-
 Run **Agent Portal** and **Customer Simulator** locally, configure Amazon Cognito sign-in, then build the frontend for Sydney (`ap-southeast-2`). Telegram is the only live channel. Shopee, Zalo and WebChat carry the **Mô phỏng** (simulated) badge even when AWS processes their messages.
 
 > **Release on 19 December 2026.** CloudFront serves [frontend #15](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/pull/15) (`ccd188e`). Keep #14 (`7c272ab`) for rollback. [PR #16](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/pull/16) (`005e715`) only updates the AWS tests used to recheck MF-11.
@@ -138,7 +136,7 @@ Release #15 passed 102/102 unit tests. All 13 files matched in size and SHA-256 
 1. Before the approved release window, save the S3 object versions or backups, including `Content-Type`, `Cache-Control` and encryption settings. Verify that the rollback package still matches the live site. Stop and establish a new baseline if they differ. Save drafts, pause writes and close old tabs.
 2. Retain the previous assets. For #15, upload the 7 new filenames and verify all 12 assets, including the 5 shared with #14. Use `application/javascript` for JS and `text/css` for CSS. Set `public,max-age=31536000,immutable` for hashed assets. Check metadata on shared objects as well.
 3. Confirm that API Handler, Normalizer and Outbound all handle `version`. Upload `index.html` **last**, with `text/html; charset=utf-8` and `no-cache,max-age=0,must-revalidate`. In [CloudFront](../6-s3-cloudfront-waf/), invalidate `/` and `/index.html`. Include the shared asset path if its headers need refreshing. Wait for **Completed**, then start a fresh session.
-4. If a critical regression occurs, stop write tests and agree on rollback. Verify the 12 assets from #14, restore its `index.html` last with the saved metadata, invalidate the HTML paths and check `rollback-manifest.json`. On #14 the WebChat `UNKNOWN` warning can name Telegram in error. A frontend rollback leaves stored data intact. Build the CDK version separately from the test environment outputs.
+4. If a critical regression occurs, stop write tests and agree on rollback. Verify the 12 assets from #14, restore its `index.html` last with the saved metadata, invalidate the HTML paths and check `rollback-manifest.json`. On #14 the WebChat `UNKNOWN` warning can name Telegram in error. A frontend rollback leaves stored data intact.
 
 ## 5. Verify the CloudFront deployment
 

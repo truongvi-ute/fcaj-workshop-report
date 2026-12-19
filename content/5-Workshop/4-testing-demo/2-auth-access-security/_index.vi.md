@@ -11,11 +11,6 @@ params:
   report_section: "5.4.2"
 ---
 
-<!-- Chủ trì: Vi. Phối hợp: Trung Nam, Hoài Nam, Duy.
-Đã cập nhật kết quả kiểm thử thực tế ngày 17/12/2026 của Duy (E01, E02, E04, E05 và WebSocket ticket) cùng E03 từ mục 5.3.6.
-Ảnh: static/images/5-Workshop/5-4-2/ (tính từ docs/report).
--->
-
 ## Mục tiêu
 
 Xác minh các lớp bảo mật biên và xác thực của OmniInbox trên môi trường `manual-demo` (Sydney `ap-southeast-2`, CloudFront `E39MR637G1IOL4` / `dm57eupshw0mv.cloudfront.net`): bảo vệ S3 riêng tư qua OAC, định tuyến API không cache qua CloudFront + WAF, chặn truy cập trực tiếp vào API Gateway origin bằng `X-Omni-Origin-Verify`, xác thực WebSocket bằng vé dùng một lần (TTL 60 giây), và phân quyền Cognito.

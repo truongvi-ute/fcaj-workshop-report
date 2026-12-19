@@ -11,8 +11,6 @@ params:
   report_section: "5.4.4"
 ---
 
-<!-- Owner: Trung Nam. Contributor: Nhật Anh. Keep this draft pending the video and review of both editions. -->
-
 Sending one WebChat message raises three questions. How long does Simulator wait for the API response? When does Portal receive the event? How long does each Lambda function run? In this exercise, you collect two CSV files on the same computer and compare them with CloudWatch records in Sydney (`ap-southeast-2`).
 
 > **Sydney, 18 December 2026 · Simulated WebChat on AWS.** In **R1810**, all 20 requests returned `QUEUED` and all 20 messages reached Portal. The webhook p95 was **641.8 ms** and the send-to-Portal p95 was **1,505 ms**. All six screenshots show R1810. Part 5 uses **R1809** as a separate baseline.

@@ -54,7 +54,7 @@ Trong phần này, bạn sẽ tìm hiểu cách dọn các tài nguyên đã t�
 
 1. Trong **CloudFront → Distributions**, chọn `OmniInbox-Manual`. Kiểm tra hai origin gồm S3 lưu frontend và REST API phục vụ đường dẫn `/prod/*`.
 2. Khi không còn cần truy cập bản demo, chọn **Disable** và đợi CloudFront cập nhật xong. Gỡ liên kết với Web ACL của bài thực hành, đợi thay đổi có hiệu lực rồi chọn **Delete** cho distribution đã tắt. Xem [hướng dẫn xóa distribution của AWS](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowToDeleteDistribution.html).
-3. Trong **AWS WAF**, kiểm tra các tài nguyên liên kết với `omniinbox-prod-web-acl`. Chỉ [xóa Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-deleting.html) khi không còn liên kết. Trong môi trường minh họa, liên kết với Amplify chưa được xác minh nên Web ACL được giữ lại.
+3. Trong **AWS WAF**, kiểm tra các tài nguyên liên kết với `omniinbox-prod-web-acl`. Chỉ [xóa Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-deleting.html) khi không còn liên kết. Trong tài khoản minh họa dùng chung, giữ lại Web ACL nếu chưa xác minh hết các liên kết ngoài phạm vi bài thực hành.
 4. Kiểm tra **Origin Access Control (OAC)** đã cấu hình ở [mục 5.3.6](../3-manual-deployment/6-s3-cloudfront-waf/). Chỉ xóa OAC khi không còn distribution nào sử dụng.
 5. Vào **Amazon S3 → General purpose buckets**, chọn bucket frontend `omniinbox-frontend-sydney-k7m2`. Sau khi kiểm tra bản lưu và các phiên bản object, chọn **Empty**, rồi **Delete** nếu bucket chỉ dành cho bài thực hành.
 

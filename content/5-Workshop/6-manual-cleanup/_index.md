@@ -54,7 +54,7 @@ This section explains how to remove the resources created in [section 5.3](../3-
 
 1. Under **CloudFront → Distributions**, select `OmniInbox-Manual`. Check the two origins, the S3 frontend bucket and the REST API that handles `/prod/*`.
 2. When you no longer need the demo, choose **Disable** and wait for the CloudFront update to finish. Detach the workshop Web ACL, wait for the change to propagate and select **Delete** for the disabled distribution. See [AWS guidance on deleting a distribution](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowToDeleteDistribution.html).
-3. In **AWS WAF**, review the resources associated with `omniinbox-prod-web-acl`. Only [delete the Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-deleting.html) once every association has been removed. The demonstration environment retains this Web ACL because its Amplify associations could not be verified.
+3. In **AWS WAF**, review the resources associated with `omniinbox-prod-web-acl`. Only [delete the Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-deleting.html) once every association has been removed. In the shared demonstration account, retain this Web ACL if any other resource associations outside this workshop have not yet been verified.
 4. Check the **Origin Access Control (OAC)** configured in [section 5.3.6](../3-manual-deployment/6-s3-cloudfront-waf/). Delete the OAC only after all distributions have stopped using it.
 5. In **Amazon S3 → General purpose buckets**, select the frontend bucket `omniinbox-frontend-sydney-k7m2`. After verifying the archive and object versions, choose **Empty** and then **Delete** if the bucket is dedicated to this workshop.
 

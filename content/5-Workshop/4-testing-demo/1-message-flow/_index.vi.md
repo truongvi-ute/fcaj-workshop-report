@@ -12,8 +12,6 @@ params:
   report_section: "5.4.1"
 ---
 
-<!-- Chủ trì: Nhật Anh. Phối hợp: Duy, Trung Nam. Giữ bản nháp trong lúc nhóm rà soát hai ngôn ngữ và minh chứng. -->
-
 Mục tiêu là theo một tin thử từ lúc gửi đến khi người nhận nhìn thấy, rồi kiểm tra lại sau khi tải trang. **HTTP 200 với `QUEUED` chỉ xác nhận Ingest đã đưa yêu cầu vào hàng đợi.** Để kết luận tin đã đến, cần đối chiếu sự kiện WebSocket, nội dung hiển thị và lịch sử đã lưu.
 
 > **Frontend #15 tại Sydney, ngày 19/12/2026.** Hai bài MF-11 cho WebChat `SENDING` và `UNKNOWN` đạt **2/2** trên CloudFront `ccd188e`. Cảnh báo `UNKNOWN` đã hiển thị đúng kênh WebChat. Lượt này chỉ kiểm tra lại hai trạng thái đó.
@@ -267,8 +265,6 @@ Nếu hai `NEW_MESSAGE` cùng version nhưng khác `messageId`, giữ cả hai t
 
 {{< workshop-screenshot src="images/5-Workshop/5-4-1/10-ui-concurrent.png" alt="Một phản hồi đã gửi, một tin chưa đọc và bản nháp mới" >}}
 
-{{< workshop-screenshot src="images/5-Workshop/5-4-1/10-outbound-concurrency.png" alt="Ảnh GAP C đang chờ bổ sung; xem minh chứng CSV theo dấu thời gian của kiểm tra DynamoDB riêng ở trên" >}}
-
 ### MF-11. Kết quả gửi chưa xác định
 
 **Ca riêng trên #14 · Đổi người phụ trách.** Nếu API trả `409 CONVERSATION_ASSIGNED_TO_OTHER` trước khi ghi tin, giữ bản nháp, đồng bộ người phụ trách và dừng gửi. Trong R1812, Portal giữ nháp trong ô đã khóa và lịch sử sau khi tải lại không có tin đi.
@@ -387,5 +383,5 @@ Trong từng tệp, với mỗi nhóm `kind` và `operation`, sắp `latencyMs` 
 
 ### Kết thúc lượt thử
 
-- **Minh chứng.** Lưu số liệu đã làm sạch trong `docs/report/evidence/` với tiền tố `5-4-1-`. Che JWT, vé, URL query, secret, thông tin tài khoản và nội dung khách hàng trước khi lưu. Tách kết quả local, AWS manual và CDK.
+- **Minh chứng.** Lưu số liệu đã làm sạch với tiền tố `5-4-1-` (tương ứng các tệp CSV minh chứng trong bài thực hành). Che JWT, vé, URL query, secret, thông tin tài khoản và nội dung khách hàng trước khi lưu. Tách riêng kết quả chạy local và kết quả trên AWS.
 - **Kết thúc.** Gỡ các biến thử khỏi tiến trình. Khôi phục `ALLOW_SIMULATOR` trong cấu hình Ingest về giá trị ban đầu và xác minh sau khi tải lại Console. Nếu webhook Telegram báo 403, ghi thời điểm và đối chiếu CloudFront, WAF, API Gateway và Ingest với [mục 5.4.2](../2-auth-access-security/). Chưa kết luận nguyên nhân từ mã HTTP.

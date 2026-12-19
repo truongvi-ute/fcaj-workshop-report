@@ -42,13 +42,11 @@ In your AWS account, open **S3 → General purpose buckets → Create bucket**. 
 3. Associate a WAF Web ACL scoped for CloudFront with your distribution as described below. Add the custom header `x-omni-origin-verify` to the REST API origin and set its value from your `/omniinbox/prod/origin_verify_secret` SecureString. Verify that the relevant Lambda functions validate the header before processing requests. Cognito and WebSocket connections use their own endpoints. The screenshot records the team's distribution and redacted value.
 
    ![Configure the x-omni-origin-verify custom header on the CloudFront REST API origin with the secret value redacted](/images/5-Workshop/5-3-6/43-cloudfront-api-origin-custom-header.png)
-4. Set the frontend's `PUBLIC_API_BASE_URL` to `https://<your-cloudfront-domain>/prod`, update `ALLOWED_ORIGIN` on the REST Lambdas to the exact CloudFront website origin, and upload the frontend build to the S3 bucket root. The frontend uses hash navigation. Preserve API error statuses and bodies by avoiding a distribution-wide rule that rewrites `403/404` to `index.html` with HTTP `200`.
+4. Set the frontend's `VITE_REST_API_URL` to `https://<your-cloudfront-domain>/prod`, update `ALLOWED_ORIGIN` on the REST Lambdas to the exact CloudFront website origin, and upload the frontend build to the S3 bucket root. The frontend uses hash navigation. Preserve API error statuses and bodies by avoiding a distribution-wide rule that rewrites `403/404` to `index.html` with HTTP `200`.
 
    ![S3 confirms the build upload](/images/5-Workshop/5-3-6/54-s3-frontend-upload-succeeded.png)
 
    ![Verify index.html and assets at the bucket root](/images/5-Workshop/5-3-6/55-s3-frontend-root-index-html-and-assets.png)
-
-<!-- VI-WAF-BEGIN | Vi owns WAF. Duy owns S3, CloudFront and the custom header. Hoài Nam and Duy verify the origin guard. VI/EN share static/images/5-Workshop/5-3-6/. -->
 
 ## Protect the CloudFront distribution with AWS WAF {#waf}
 
@@ -371,9 +369,9 @@ foreach ($size in 12, 2049) {
 
 Expect **12 bytes → HTTP 200** and **2,049 bytes → HTTP 403**. If results differ, check the domain, web ACL association and `SizeRestrictions_QUERYSTRING` action. Confirm the rule and timestamp before attributing a block to WAF.
 
-Vi’s original screenshot below used a missing `User-Agent`. With the current Count override, use query length for E03.
+The screenshot below records the 19 December 2026 (02:26 UTC) E03 run on AWS CloudShell, returning HTTP 200 for a 12-byte query string and HTTP 403 for a 2,049-byte query string.
 
-{{< workshop-screenshot src="images/5-Workshop/5-3-6/waf-07-e03-http.png" alt="PowerShell showing 200 OK for Normal and 403 Forbidden for No User-Agent" >}}
+{{< workshop-screenshot src="images/5-Workshop/5-3-5/06-e03-query-http.png" alt="AWS CloudShell in Sydney returning HTTP 200 for a 12-byte query and HTTP 403 for a 2,049-byte query" >}}
 
 #### Find the AWS WAF metrics in CloudWatch
 
@@ -415,9 +413,9 @@ If either row is missing, check that the Region is **N. Virginia** and that Powe
 
 On 19 December 2026 (UTC+7), the 09:26 screenshots cover the three-rule web ACL. At 09:30, after removing the custom rule, the team repeated the test with two rules and again observed 200/403 and one CloudWatch block. No separate screenshots were taken for the second run. [E03 and Telegram evidence](https://github.com/YuuuuBin2k5/fcaj-omniinbox-backend/blob/49b9341f83b828a36ffd2dec39b110954646d7e8/docs/report/evidence/5-3-5-manual-2026-12-19-E03-Telegram.md)
 
-The following graph illustrates Vi’s earlier test at 06:55 UTC.
+The graph below shows the corresponding CloudWatch `BlockedRequests` result at 02:26 UTC on 19 December 2026 (before removing the custom rule). All four bars represent the same single blocked request across the web ACL, rule group, rule and label; do not sum them.
 
-{{< workshop-screenshot src="images/5-Workshop/5-3-6/waf-cw-period.png" alt="BlockedRequests at 1 around 06:55 UTC with Sum and 1 minute selected for both rows" >}}
+{{< workshop-screenshot src="images/5-Workshop/5-3-5/07-e03-query-cloudwatch.png" alt="CloudWatch at 02:26 UTC recording one blocked request across the web ACL, rule group, rule and SizeRestrictions_QueryString label" >}}
 
 #### Prepare for the security checks in section 5.4.2
 
@@ -428,8 +426,6 @@ The web ACL inspects requests that pass through CloudFront. To prepare for **E04
 In section **5.4.2**, you will check S3 access through OAC (E01), routing to the REST API (E02), rejection of direct API Gateway requests without the verification header (E04) and API caching (E05).
 
 See [web ACL creation](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-creating.html), [Core rule set](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html) and [rate-based rule settings](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-high-level-settings.html).
-
-<!-- VI-WAF-END -->
 
 ## Post-deployment checks
 

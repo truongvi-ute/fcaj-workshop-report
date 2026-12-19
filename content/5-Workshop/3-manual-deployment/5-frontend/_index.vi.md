@@ -12,8 +12,6 @@ params:
   report_section: "5.3.5"
 ---
 
-<!-- Nhật Anh chủ trì, Duy phối hợp. Giữ draft đến khi nhóm duyệt ảnh và cả hai bản ngôn ngữ. -->
-
 Trong phần này, bạn chạy **Agent Portal** và **Customer Simulator** trên máy, cấu hình đăng nhập Amazon Cognito rồi tạo bản build cho Sydney (`ap-southeast-2`). Telegram là kênh thật duy nhất. Shopee, Zalo và WebChat có nhãn **Mô phỏng**, kể cả khi tin nhắn đi qua AWS.
 
 > **Bản phát hành ngày 19/12/2026.** CloudFront phục vụ [frontend #15](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/pull/15) (`ccd188e`). Bản khôi phục là #14 (`7c272ab`). [PR #16](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/pull/16) (`005e715`) chỉ cập nhật bộ kiểm thử AWS dùng để nghiệm thu lại MF-11.
@@ -138,7 +136,7 @@ Bản #15 đạt 102/102 bài kiểm thử đơn vị. Hai lần build sạch kh
 1. Trước đợt phát hành đã duyệt, lưu phiên bản hoặc bản sao đối tượng S3 cùng `Content-Type`, `Cache-Control` và cấu hình mã hóa. Kiểm tra gói khôi phục vẫn khớp bản đang phục vụ. Nếu khác, dừng và xác định lại bản dự phòng. Lưu nháp, tạm dừng ghi và đóng tab cũ.
 2. Giữ asset của bản cũ. Với #15, tải 7 tệp tên mới rồi kiểm tra đủ 12 asset, gồm 5 tệp dùng chung với #14. Dùng `application/javascript` cho JS và `text/css` cho CSS. Đặt `public,max-age=31536000,immutable` cho tài nguyên có tên gắn hash. Đối chiếu cả metadata của tệp dùng chung.
 3. Xác nhận API Handler, Normalizer và Outbound cùng xử lý `version`. Tải `index.html` **cuối cùng** với `text/html; charset=utf-8` và `no-cache,max-age=0,must-revalidate`. Trong [CloudFront](../6-s3-cloudfront-waf/), tạo invalidation cho `/` và `/index.html`. Thêm đường dẫn của tệp dùng chung nếu cần làm mới header. Chờ **Completed**, sau đó mở phiên mới.
-4. Nếu gặp lỗi nghiêm trọng, dừng thử ghi và thống nhất phương án khôi phục. Kiểm tra 12 asset của #14, phục hồi `index.html` của #14 cuối cùng với metadata đã lưu, làm mới cache và đối chiếu `rollback-manifest.json`. Trên #14, cảnh báo `UNKNOWN` của WebChat có thể ghi nhầm Telegram. Khôi phục giao diện không hoàn tác dữ liệu đã ghi. Với CDK, build riêng từ outputs của môi trường thử.
+4. Nếu gặp lỗi nghiêm trọng, dừng thử ghi và thống nhất phương án khôi phục. Kiểm tra 12 asset của #14, phục hồi `index.html` của #14 cuối cùng với metadata đã lưu, làm mới cache và đối chiếu `rollback-manifest.json`. Trên #14, cảnh báo `UNKNOWN` của WebChat có thể ghi nhầm Telegram. Khôi phục giao diện không hoàn tác dữ liệu đã ghi.
 
 ## 5. Kiểm tra trên CloudFront
 

@@ -11,8 +11,6 @@ params:
   report_section: "5.4.4"
 ---
 
-<!-- Trung Nam chủ trì, Nhật Anh phối hợp. Giữ draft đến khi có video và duyệt cả hai bản. -->
-
 Khi gửi một tin WebChat, bạn cần trả lời ba câu hỏi. Mất bao lâu để Simulator nhận phản hồi từ API? Khi nào Portal nhận sự kiện? Mỗi hàm Lambda chạy trong bao lâu? Trong bài này, bạn thu hai tệp CSV trên cùng máy và đối chiếu với CloudWatch tại Sydney (`ap-southeast-2`).
 
 > **Sydney, 18/12/2026 · WebChat mô phỏng trên AWS.** Lượt **R1810** ghi nhận 20/20 phản hồi `QUEUED` và 20/20 tin đến Portal. p95 của webhook là **641,8 ms** và p95 từ lúc gửi đến Portal là **1.505 ms**. Sáu ảnh dưới đây đều thuộc R1810. Giữ **R1809** làm mốc đối chiếu riêng ở phần 5.

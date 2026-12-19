@@ -42,13 +42,11 @@ Trong tài khoản AWS của bạn, vào **S3 → General purpose buckets → Cr
 3. Gắn Web ACL có scope CloudFront vào distribution theo các bước WAF bên dưới. Thêm custom header `x-omni-origin-verify` vào REST API origin và đặt giá trị đọc từ SecureString `/omniinbox/prod/origin_verify_secret` của bạn. Xác minh các Lambda tương ứng kiểm tra header trước khi xử lý. Cognito và WebSocket dùng endpoint riêng. Ảnh ghi nhận distribution của nhóm và giá trị đã được che.
 
    ![Cấu hình custom header x-omni-origin-verify trên REST API origin của CloudFront (đã che giá trị bí mật)](/images/5-Workshop/5-3-6/43-cloudfront-api-origin-custom-header.png)
-4. Đặt `PUBLIC_API_BASE_URL` của frontend thành `https://<cloudfront-domain-cua-ban>/prod`, cập nhật `ALLOWED_ORIGIN` trên các REST Lambda thành chính xác website origin CloudFront và tải bản build frontend lên gốc bucket S3. Frontend dùng hash navigation. Giữ mã và nội dung lỗi API; không dùng quy tắc toàn distribution đổi `403/404` thành `index.html` với HTTP `200`.
+4. Đặt `VITE_REST_API_URL` của frontend thành `https://<cloudfront-domain-cua-ban>/prod`, cập nhật `ALLOWED_ORIGIN` trên các REST Lambda thành chính xác website origin CloudFront và tải bản build frontend lên gốc bucket S3. Frontend dùng hash navigation. Giữ mã và nội dung lỗi API; không dùng quy tắc toàn distribution đổi `403/404` thành `index.html` với HTTP `200`.
 
    ![S3 báo tải bản build thành công](/images/5-Workshop/5-3-6/54-s3-frontend-upload-succeeded.png)
 
    ![Kiểm tra index.html và assets ở gốc bucket](/images/5-Workshop/5-3-6/55-s3-frontend-root-index-html-and-assets.png)
-
-<!-- VI-WAF-BEGIN | Vĩ phụ trách WAF. Duy giữ S3, CloudFront và custom header. Hoài Nam và Duy kiểm tra origin guard. Dùng chung ảnh VI/EN trong static/images/5-Workshop/5-3-6/. -->
 
 ## Bảo vệ CloudFront bằng AWS WAF {#waf}
 
@@ -371,9 +369,9 @@ foreach ($size in 12, 2049) {
 
 Kỳ vọng **12 byte → HTTP 200** và **2.049 byte → HTTP 403**. Nếu khác, kiểm tra tên miền, liên kết Web ACL và hành động của `SizeRestrictions_QUERYSTRING`. Chỉ kết luận WAF chặn khi đối chiếu được rule và thời gian.
 
-Ảnh lưu từ bài thử ban đầu của Vĩ dùng yêu cầu thiếu `User-Agent`. Với cấu hình Count hiện tại, dùng độ dài query để nghiệm thu E03.
+Ảnh dưới đây ghi nhận lượt kiểm thử E03 ngày 19/12/2026 (02:26 UTC) trên AWS CloudShell, trả về HTTP 200 với chuỗi truy vấn 12 byte và HTTP 403 với chuỗi truy vấn 2.049 byte.
 
-{{< workshop-screenshot src="images/5-Workshop/5-3-6/waf-07-e03-http.png" alt="PowerShell hiển thị 200 OK cho Normal và 403 Forbidden cho No User-Agent" >}}
+{{< workshop-screenshot src="images/5-Workshop/5-3-5/06-e03-query-http.png" alt="CloudShell tại Sydney ghi nhận HTTP 200 với query 12 byte và HTTP 403 với query 2.049 byte" >}}
 
 #### Mở danh sách chỉ số AWS WAF trong CloudWatch
 
@@ -415,9 +413,9 @@ Nếu chưa thấy đủ hai dòng, kiểm tra vùng **N. Virginia** và kết q
 
 Ngày 19/12/2026 (UTC+7), ảnh lúc 09:26 ghi nhận Web ACL có ba rule. Lúc 09:30, sau khi bỏ rule tùy chỉnh, nhóm kiểm tra lại với hai rule và vẫn nhận 200/403 cùng một lượt chặn trong CloudWatch. Lượt sau không có ảnh riêng. [Biên bản E03 và Telegram](https://github.com/YuuuuBin2k5/fcaj-omniinbox-backend/blob/49b9341f83b828a36ffd2dec39b110954646d7e8/docs/report/evidence/5-3-5-manual-2026-12-19-E03-Telegram.md)
 
-Ảnh dưới đây minh họa cách đọc biểu đồ từ bài thử cũ của Vĩ lúc 06:55 UTC.
+Biểu đồ dưới đây ghi nhận chỉ số `BlockedRequests` tương ứng trên CloudWatch lúc 02:26 UTC ngày 19/12/2026 (trước khi bỏ rule tùy chỉnh). Bốn cột cùng phản ánh một yêu cầu bị chặn từ Web ACL đến nhóm rule, rule và nhãn; không cộng bốn cột này.
 
-{{< workshop-screenshot src="images/5-Workshop/5-3-6/waf-cw-period.png" alt="Biểu đồ BlockedRequests có một điểm ở mức 1 gần 06:55 UTC, cả hai dòng dùng Sum và 1 minute" >}}
+{{< workshop-screenshot src="images/5-Workshop/5-3-5/07-e03-query-cloudwatch.png" alt="CloudWatch lúc 02:26 UTC ghi nhận một lượt chặn theo Web ACL, nhóm, rule và nhãn SizeRestrictions_QueryString" >}}
 
 #### Chuẩn bị cho phần kiểm tra bảo mật ở mục 5.4.2
 
@@ -428,8 +426,6 @@ Web ACL chỉ kiểm tra các yêu cầu đi qua CloudFront. Để chuẩn bị 
 Ở mục **5.4.2**, bạn sẽ kiểm tra quyền truy cập S3 qua OAC (E01), đường dẫn đến REST API (E02), khả năng từ chối yêu cầu gọi trực tiếp đến API Gateway khi thiếu trường xác minh (E04) và cấu hình bộ nhớ đệm của API (E05).
 
 Tham khảo [cách tạo Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-creating.html), [Core rule set](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html) và [quy tắc giới hạn tần suất](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-high-level-settings.html).
-
-<!-- VI-WAF-END -->
 
 ## Kiểm tra sau triển khai
 
