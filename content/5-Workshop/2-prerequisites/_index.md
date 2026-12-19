@@ -34,7 +34,6 @@ In AWS Billing and Cost Management, open **Budgets → Create budget** and creat
 ## 4. Regions & Resource Conventions
 
 - **AWS Region:** deploy regional resources in **Asia Pacific (Sydney)**, the region assigned to the Lift Off Soon AWS Project environment. Use `ap-southeast-2` for the AWS CLI, service endpoints, and regional resource ARNs. Manage **AWS WAF for CloudFront** in **US East (N. Virginia) – us-east-1**.
-- **Environment Isolation:** the manual deployment keeps its data, endpoints, and secrets strictly separate from the AWS CDK environment in Section 5.7.
 
 {{% notice warning %}}
 **Secret Hygiene:** never share in group chats, paste into reports, or commit to Git any Telegram Bot Token, Webhook Secret, Origin Verify Secret, demo user password, or JWT/ticket. Redact all sensitive values before saving screenshots.

@@ -34,7 +34,6 @@ Trong AWS Billing and Cost Management, mở **Budgets → Create budget** và t�
 ## 4. Phân vùng AWS và quy ước triển khai
 
 - **Vùng AWS:** triển khai các tài nguyên theo vùng tại **Asia Pacific (Sydney)**, vùng cố định của môi trường AWS Project (Lift Off Soon). Dùng `ap-southeast-2` cho AWS CLI, endpoint dịch vụ và ARN của tài nguyên theo vùng. Quản lý **AWS WAF cho CloudFront** tại **US East (N. Virginia) – us-east-1**.
-- **Tách biệt môi trường:** bản triển khai thủ công sử dụng dữ liệu, endpoint và secret tách biệt hoàn toàn với bản thử nghiệm AWS CDK ở mục 5.7.
 
 {{% notice warning %}}
 **Quy tắc an toàn bí mật:** không gửi qua nhóm chat, không ghi vào báo cáo hoặc commit lên Git các thông tin như Telegram Bot Token, Webhook Secret, Origin Verify Secret, mật khẩu nhân viên demo và JWT/ticket. Mọi ảnh chụp màn hình phải che giá trị bí mật trước khi lưu.
